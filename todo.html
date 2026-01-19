@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To-Do List</title>
+<style>
+  body {
+    font-family: Arial;
+    background: #f1f8e9;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .box {
+    background: white;
+    width: 320px;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  input, button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+  }
+  ul {
+    padding: 0;
+  }
+  li {
+    list-style: none;
+    background: #eee;
+    padding: 8px;
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .done {
+    text-decoration: line-through;
+    color: gray;
+  }
+  .navBtn {
+    background: #2196f3;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>To-Do List</h2>
+
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <button onclick="addTask()">Add Task</button>
+
+  <ul id="taskList"></ul>
+
+  <button class="navBtn" onclick="goHome()">Home</button>
+  <button class="navBtn" onclick="goTip()">Tip</button>
+  <button class="navBtn" onclick="goQuote()">Quotes</button>
+</div>
+
+<script>
+  let tasks = [];
+
+  function addTask() {
+    let input = document.getElementById("taskInput");
+    let text = input.value.trim();
+    if (text === "") return;
+
+    tasks.push({ text, done: false });
+    input.value = "";
+    render();
+  }
+
+  function render() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+      let li = document.createElement("li");
+      li.textContent = task.text;
+
+      if (task.done) li.classList.add("done");
+
+      li.onclick = () => {
+        task.done = !task.done;
+        render();
+      };
+
+      let btn = document.createElement("button");
+      btn.textContent = "X";
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        tasks.splice(index, 1);
+        render();
+      };
+
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  function goHome() {
+    window.location.href = "index.html";
+  }
+  function goTip() {
+    window.location.href = "tip.html";
+  }
+  function goQuote() {
+    window.location.href = "quote.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tip Calculator</title>
+<style>
+  body {
+    font-family: Arial;
+    background: #e3f2fd;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .box {
+    background: white;
+    width: 320px;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  input, button {
+    width: 100%;
+    padding: 8px;
+    margin-top: 8px;
+  }
+  .navBtn {
+    background: #2196f3;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Tip Calculator</h2>
+
+  <input type="number" id="bill" placeholder="Bill Amount">
+  <input type="number" id="tip" placeholder="Tip %">
+  <input type="number" id="people" placeholder="People">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <button class="navBtn" onclick="goHome()">Home</button>
+  <button class="navBtn" onclick="goTodo()">To-Do</button>
+  <button class="navBtn" onclick="goQuote()">Quotes</button>
+
+  <p id="result"></p>
+</div>
+
+<script>
+  function calculate() {
+    let bill = Number(document.getElementById("bill").value);
+    let tip = Number(document.getElementById("tip").value);
+    let people = Number(document.getElementById("people").value);
+
+    if (bill <= 0 || tip < 0 || people <= 0) {
+      document.getElementById("result").innerText = "Invalid input";
+      return;
+    }
+
+    let total = bill + (bill * tip / 100);
+    let perPerson = total / people;
+
+    document.getElementById("result").innerText =
+      "Total per person: ₹" + perPerson.toFixed(2);
+  }
+
+  function goHome() {
+    window.location.href = "index.html";
+  }
+  function goTodo() {
+    window.location.href = "todo.html";
+  }
+  function goQuote() {
+    window.location.href = "quote.html";
+  }
+</script>
+
+</body>
+</html>

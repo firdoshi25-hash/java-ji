@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quote Generator</title>
+<style>
+  body {
+    font-family: Arial;
+    background: #fff3e0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .box {
+    background: white;
+    width: 400px;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    border: none;
+    color: white;
+  }
+  .quoteBtn { background: #4caf50; }
+  .navBtn { background: #2196f3; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Quote of the Day</h2>
+  <p id="quote">Click button to generate quote</p>
+
+  <button class="quoteBtn" onclick="newQuote()">New Quote</button>
+  <button class="navBtn" onclick="goTip()">Go to Tip</button>
+  <button class="navBtn" onclick="goTodo()">Go to To-Do</button>
+  <button class="navBtn" onclick="goHome()">Go to Home</button>
+</div>
+
+<script>
+  const quotes = [
+    "Believe in yourself",
+    "Never give up",
+    "Practice daily",
+    "Hard work always wins",
+    "Success takes time"
+  ];
+
+  function newQuote() {
+    let index = Math.floor(Math.random() * quotes.length);
+    document.getElementById("quote").innerText = quotes[index];
+  }
+
+  function goTip() {
+    window.location.href = "tip.html";
+  }
+  function goTodo() {
+    window.location.href = "todo.html";
+  }
+  function goHome() {
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>
